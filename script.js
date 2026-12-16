@@ -39,9 +39,9 @@ function guess() {
     document.getElementById("count").innerHTML = count;
 
     if (number > answer) {
-        result.innerHTML = "Số bạn đoán quá lớn!";
+        result.innerHTML = "Sai rồi";
     } else {
-        result.innerHTML = "Số bạn đoán quá nhỏ!";
+        result.innerHTML = "Sai rồi";
     }
 
     if (count > 5) {

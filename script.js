@@ -1,27 +1,53 @@
-let answer = Math.floor(Math.random() * 10) + 1;
-console.log(answer);
-function hello() {
-    alert("Xin chào! Chào mừng đến website!");
+let answer;
+let count = 0;
+
+function resetGame() {
+    answer = Math.floor(Math.random() * 101);
+    count = 0;
+
+    document.getElementById("count").innerHTML = count;
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("number").value = "";
+
+    console.log("Số bí mật:", answer);
 }
 
 function guess() {
-    let number = Number(document.getElementById("number").value);
+    let number = document.getElementById("number").value;
     let result = document.getElementById("result");
 
-    if (document.getElementById("number").value === "") {
+    if (number === "") {
         result.innerHTML = "Bạn chưa nhập số!";
+        return;
     }
-    else if (number < 1 || number > 10) {
-        result.innerHTML = "Nhập số từ 1 đến 10!";
+
+    number = Number(number);
+
+    if (!Number.isInteger(number) || number < 0 || number > 100) {
+        result.innerHTML = "Nhập số nguyên từ 0 đến 100!";
+        return;
     }
-    else if (number === answer) {
-        result.innerHTML = "🎉 Chính xác! Bạn đã thắng!";
-        answer = Math.floor(Math.random() * 10) + 1;
+
+    if (number === answer) {
+        result.innerHTML = "🎉 Chính xác! Bạn thắng!";
+        resetGame();
+        result.innerHTML = "🎉 Bạn thắng! Lượt mới bắt đầu!";
+        return;
     }
-    else if (number > answer) {
-        result.innerHTML = "Số bạn đoán lớn quá! Thử lại nhé!";
+
+    count++;
+    document.getElementById("count").innerHTML = count;
+
+    if (number > answer) {
+        result.innerHTML = "Số bạn đoán quá lớn!";
+    } else {
+        result.innerHTML = "Số bạn đoán quá nhỏ!";
     }
-    else {
-        result.innerHTML = "Số bạn đoán nhỏ quá! Thử lại nhé!";
+
+    if (count > 5) {
+        resetGame();
+        result.innerHTML = "😢 Bạn đã hết lượt! Game đã reset!";
     }
 }
+
+resetGame();

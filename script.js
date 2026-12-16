@@ -37,13 +37,9 @@ function guess() {
 
     count++;
     document.getElementById("count").innerHTML = count;
-
-    if (number > answer) {
-        result.innerHTML = "Sai rồi";
-    } else {
-        result.innerHTML = "Sai rồi";
-    }
-
+if (number != answer) {
+    result.innerHTML = "Bạn đoán sai rồi!";
+}
     if (count > 5) {
         resetGame();
         result.innerHTML = "😢 Bạn đã hết lượt! Game đã reset!";

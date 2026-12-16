@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Website</title>
     <link rel="stylesheet" href="style.css">
-</head>
+</head> 
 <body>
 
     <header>
@@ -29,12 +29,17 @@
     </section>
 
     <section id="game">
-        <h2>Đoán số</h2>
-        <p>Đoán một số từ 1 đến 10.</p>
-       <input type="number" id="number" min="1" max="10">
-        <button onclick="guess()">Đoán</button>
-        <p id="result"></p>
-    </section>
+    <h2>🎮 Game đoán số</h2>
+    <p>Đoán một số từ 0 đến 100!</p>
+
+    <input type="number" id="number" min="0" max="100">
+    <button onclick="guess()">Đoán</button>
+
+    <p id="result"></p>
+    <p>Số lần đoán sai: <span id="count">0</span>/5</p>
+
+    <button onclick="resetGame()">Chơi lại</button>
+</section>
 
     <script src="script.js"></script>
 </body>

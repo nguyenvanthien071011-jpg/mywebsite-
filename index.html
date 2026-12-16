@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>MY WEBSITE</h1>
+        <nav>
+            <a href="#home">Trang chủ</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#game">Game</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Chào mừng đến với website!</h2>
+        <p>Đây là website đầu tiên của tôi.</p>
+        <button onclick="hello()">Nhấn vào đây</button>
+    </section>
+
+    <section id="about">
+        <h2>Giới thiệu</h2>
+        <p>Website được tạo bằng HTML, CSS và JavaScript.</p>
+    </section>
+
+    <section id="game">
+        <h2>Đoán số</h2>
+        <p>Đoán một số từ 1 đến 10.</p>
+       <input type="number" id="number" min="1" max="10">
+        <button onclick="guess()">Đoán</button>
+        <p id="result"></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
